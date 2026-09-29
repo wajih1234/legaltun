@@ -1,32 +1,25 @@
 
-
+import os
 from sentence_transformers import SentenceTransformer
 from qdrant_client import QdrantClient
 
-# Memes parametres que embedder.py
 COLLECTION_NAME = "jort_docs"
-EMBEDDING_MODEL = "paraphrase-multilingual-MiniLM-L12-v2"
+EMBEDDING_MODEL = "OrdalieTech/Solon-embeddings-large-0.1"
+QDRANT_HOST = os.environ.get("QDRANT_HOST", "localhost")
 
-
+model = SentenceTransformer(EMBEDDING_MODEL)
 def get_client():
     """
     Connexion a Qdrant via Docker
     """
-    return QdrantClient(host="localhost", port=6333,check_compatibility=False )
+    return QdrantClient(host=QDRANT_HOST, port=6333, check_compatibility=False)
 
-
-def retrieve(question, top_k=7):
-    """
-    Prend une question en français et retourne
-    les chunks les plus pertinents avec leurs scores
-
-    - question : texte de la question
-    - top_k    : nombre de chunks a retourner
-    """
+def retrieve(question, top_k=3):
+   
 
     # Etape 1 : convertir la question en vecteur
     print(f"[retriever] Question : {question}")
-    model = SentenceTransformer(EMBEDDING_MODEL)
+   
     question_vector = model.encode(question).tolist()
     print(f"[retriever] Vecteur créé ({len(question_vector)} dimensions)")
 

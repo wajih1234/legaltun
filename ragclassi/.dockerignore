@@ -1,0 +1,9 @@
+models/
+
+__pycache__/
+*.pyc
+.env
+venv/
+*.pdf
+test2.py
+docs/

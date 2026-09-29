@@ -6,11 +6,14 @@ import time
 from dotenv import load_dotenv
 from groq import Groq
 from schema_fetcher import get_schema, format_schema_for_prompt
-
+from openai import OpenAI
 load_dotenv()
 
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-
+#client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+client = OpenAI(
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+    base_url="https://openrouter.ai/api/v1"
+)
 # Simple in-memory cache for schema text to avoid
 # fetching/re-formatting schema on every request.
 SCHEMA_CACHE_TTL_SECONDS = int(os.getenv("SCHEMA_CACHE_TTL_SECONDS", "600"))
@@ -124,13 +127,13 @@ RETURN n.name AS entity1, m.name AS entity2
 
     # etape 4: Groq model
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="meta-llama/llama-3.3-70b-instruct",
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": question}
         ],
         max_tokens=500,
-        temperature=0,
+        temperature=0.1,
         
 
     )

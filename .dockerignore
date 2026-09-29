@@ -1,0 +1,15 @@
+#back
+ragclassi/__pycache__/
+ragclassi/*.pyc
+ragclassi/.env
+ragclassi/venv/
+ragclassi/*.pdf
+ragclassi/models/
+#front
+legal-chat-front/node_modules
+legal-chat-front/dist
+legal-chat-front/.env
+
+back/
+.git
+.gitignore

@@ -1,0 +1,249 @@
+[1] Quelle fonction occupe Rachid Amri ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:être|charger|nommer]->(m:Fonction) WHERE n.name CONTAINS "Rachid Amri" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 1
+  Answer  : Rachid Amri occupe la fonction de ministre des transports, selon les informations disponibles en date du 3 mars 2026. Cette information est issue de la source référencée "3_03_2026".
+
+[2] Qui remplace Lotfi Fradi ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:remplacer]->(m:Personne) WHERE m.name CONTAINS 'Lotfi Fradi' RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 1
+  Answer  : Faouzi Ghrab remplace Lotfi Fradi, selon la source 3_03_2026. Cette information est issue d'une mise à jour récente.
+
+[3] Qui a été nommé administrateur représentant l'État à la Tunisian Saudi Bank ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:nommer]->(m:Fonction) WHERE m.name CONTAINS "administrateur représentant l'État à la Tunisian Saudi Bank" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 5
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant la nomination d'un administrateur représentant l'État à la Tunisian Saudi Bank. Les données disponibles ne contiennent pas d'informations sur ce sujet. Il est possible que les informations demandées ne soient pas incluses dans le graphe de connaissances juridiques utilisé.
+
+[4] Qui remplace Amel Zaoui ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:remplacer]->(m:Personne) WHERE m.name CONTAINS 'Amel Zaoui' RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 2
+  Answer  : Fethi Bellaoueid et Madame Douraid Selmi remplacent Amel Zaoui selon les informations disponibles. Ces informations proviennent de sources datées du 3 mars 2026 et du 21 octobre 2025.
+
+[5] Quel est le statut de l'hôpital régional Mahmoud El Matri ?
+  Status  : ok
+  Cypher  : MATCH (n:Institution)-[:être]->(m:Statut) WHERE n.name CONTAINS "hôpital régional Mahmoud El Matri" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant le statut de l'hôpital régional Mahmoud El Matri dans nos données. Il est possible que les informations ne soient pas disponibles ou ne soient pas à jour. Pour obtenir des informations précises, il est recommandé de contacter directement l'hôpital ou de consulter des sources officielles.
+
+[6] Qui est chargé des fonctions d'inspecteur au ministère de l'environnement ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:charger]->(m:Fonction) WHERE m.name CONTAINS 'inspecteur' AND n.name CONTAINS 'ministère de l'environnement' RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant les personnes chargées des fonctions d'inspecteur au ministère de l'environnement. Il est possible que les données soient manquantes ou non mises à jour dans le graphe de connaissances juridiques. Pour obtenir des informations précises, il est recommandé de consulter directement les sources officielles du ministère de l'environnement.
+
+[7] Quelle organisation exploite les voies ferrées à Tunis ?
+  Status  : ok
+  Cypher  : MATCH (n:Organisation)-[:exploiter]->(m) WHERE m.name CONTAINS "voies ferrées" AND n.name CONTAINS "Tunis" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 1
+  Answer  : La Société des transports de Tunis est l'organisation qui exploite les voies ferrées à Tunis, selon les informations disponibles dans la source "3_03_2026".
+
+[8] Qui remplace Monsieur Mohamed Adel Souissi ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:remplacer]->(m) WHERE m.name CONTAINS "Mohamed Adel Souissi" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 1
+  Answer  : D'après les informations disponibles, Madame Moufida Romdhane remplace Monsieur Mohamed Adel Souissi, selon la source référencée 3_03_2026.
+
+[9] Quel décret fixe l'organisation de l'École nationale d'administration ?
+  Status  : ok
+  Cypher  : MATCH (n:Décret)-[:fixer]->(m) WHERE m.name CONTAINS "organisation de l'École nationale d'administration" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant le décret qui fixe l'organisation de l'École nationale d'administration. Les données disponibles ne contiennent pas de réponse à cette question. Il est possible que les informations soient manquantes ou non mises à jour dans le graphe de connaissances juridiques utilisé.
+
+[10] Combien de postes sont à pourvoir pour le concours de gestionnaire conseiller de documents et d'archives ?
+  Status  : ok
+  Cypher  : MATCH (n:Publication)-[:fixer]->(m:Quantité) WHERE n.name CONTAINS "concours de gestionnaire conseiller de documents et d'archives" RETURN m.name AS entity, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant le nombre de postes à pourvoir pour le concours de gestionnaire conseiller de documents et d'archives. Il est possible que les informations ne soient pas disponibles ou ne soient pas mises à jour dans notre base de données. Vous pouvez essayer de consulter les sources officielles ou les sites web des institutions concernées pour obtenir les informations les plus récentes.
+
+[11] Quelle est la date de clôture des candidatures pour le concours au ministère de la justice ?
+  Status  : ok
+  Cypher  : MATCH (n:Institution)-[:être]->(m) WHERE n.name CONTAINS "ministère de la justice" AND m.name CONTAINS "concours" RETURN n.source AS source, m.name AS entity2 LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant la date de clôture des candidatures pour le concours au ministère de la justice. Il est possible que les informations soient mises à jour ultérieurement ou disponibles sur un autre canal. Vous pouvez essayer de consulter le site officiel du ministère de la justice pour obtenir les informations les plus récentes.
+
+[12] Qui a été révoquée par l'arrêté de la ministre de la justice du 2 mars 2026 ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:être]->(m)-[:mettre fin]-(:Arrêté {source: "2_03_2026"})-[:être]->(p:Personne) WHERE p.name CONTAINS "ministre de la justice" RETURN n.name AS entity1, m.name AS entity2, p.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant la personne révoquée par l'arrêté de la ministre de la justice du 2 mars 2026. Les données disponibles ne contiennent pas d'informations sur cet événement spécifique. Il est possible que les données soient incomplètes ou non mises à jour.
+
+[13] Quel service est rattaché à l'hôpital régional de Msaken ?
+  Status  : ok
+  Cypher  : MATCH (n:Institution)-[:être_composée]->(m) WHERE n.name CONTAINS 'hôpital régional de Msaken' RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant les services rattachés à l'hôpital régional de Msaken. Les données disponibles ne contiennent pas d'informations sur les composantes ou les services spécifiques liés à cet hôpital. Il est possible que les informations demandées ne soient pas incluses dans les sources consultées.
+
+[14] Qui a été nommée conservateur général des bibliothèques ou de documentation ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:nommer]->(m:Fonction) WHERE m.name CONTAINS 'conservateur général des bibliothèques' OR m.name CONTAINS 'conservateur général de documentation' RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 6
+  Answer  : Les personnes nommées conservateur général des bibliothèques ou de documentation sont : Madame Yamina Ben Hammouda, Mohamed Abdi, Roumaila Abbadi, Mohàmed Ben Elhadj, Basma Mdimgh et Hassan Harrathi, selon les sources 3_03_2026, 13_06_2025 et 20_12_2024.
+
+[15] Où est situé l'hôpital régional Mahmoud El Matri ?
+  Status  : ok
+  Cypher  : MATCH (n:Institution)-[:être]->(m) WHERE n.name CONTAINS "hôpital régional Mahmoud El Matri" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant l'emplacement de l'hôpital régional Mahmoud El Matri.
+
+[16] Qui a été nommé analyste général ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:nommer]->(m:Fonction) WHERE m.name CONTAINS 'analyste général' RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 6
+  Answer  : Les personnes nommées analystes généraux sont : Monsieur Abdelaziz Rouaissi, Monsieur Mohamed Essghaier Ftouha, Charfeddine Hamouda, Monsieur Mondher Ben Sadok et Yousri Oueslati, selon les sources 3_03_2026, 19_12_2025, 16_05_2025, 16_05_2025 et 18_04_2025 respectivement.
+
+[17] Quel arrêté a modifié l'arrêté du ministre des finances du 25 mars 2019 ?
+  Status  : ok
+  Cypher  : MATCH (n:Arrêté)-[:modifier]->(m:Arrêté) WHERE m.source="25_03_2019" AND m.name CONTAINS "ministre des finances" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant un arrêté qui modifie l'arrêté du ministre des finances du 25 mars 2019. Il est possible que les données nécessaires ne soient pas disponibles dans le graphe de connaissances juridiques ou que l'arrêté en question n'existe pas. Pour obtenir des informations plus précises, il est recommandé de consulter les sources officielles ou de contacter les autorités compétentes.
+
+[18] Qui est Besma Loukil et dans quelle banque a-t-elle été nommée ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:nommer]->(m) WHERE n.name CONTAINS "Besma Loukil" AND m.name CONTAINS "banque" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 5
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant Besma Loukil et sa nomination dans une banque. Les données disponibles ne contiennent pas d'informations relatives à cette personne et à son éventuelle nomination dans une banque. Il est possible que les informations demandées ne soient pas incluses dans le graphe de connaissances juridiques utilisé.
+
+[19] Combien d'apprenants sont prévus pour le cycle de formation en commissionnaire en douane ?
+  Status  : ok
+  Cypher  : MATCH (n:Quantité)-[:être]->(m) WHERE m.name CONTAINS "cycle de formation en commissionnaire en douane" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant le nombre d'apprenants prévus pour le cycle de formation en commissionnaire en douane. Les données disponibles ne contiennent pas de réponse à cette question. Il est possible que les informations soient manquantes ou non mises à jour dans le graphe de connaissances juridiques.
+
+[20] Quelle école assure la formation en commissionnaire en douane ?
+  Status  : ok
+  Cypher  : MATCH (n:Institution)-[:être]->(m) WHERE m.name CONTAINS "commissionnaire en douane" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant une école qui assure la formation en commissionnaire en douane dans nos données. Il est possible que cette information ne soit pas disponible ou n'ait pas été intégrée dans notre base de connaissances. Vous pouvez essayer de contacter directement des établissements d'enseignement ou des organismes professionnels pour obtenir des informations plus précises.
+
+[21] Qui a été chargé par l'arrêté du ministre de l'environnement du 24 février 2026 ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:charger]->(m) WHERE n.source="24_02_2026" AND m.name CONTAINS "ministre de l'environnement" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant la personne chargée par l'arrêté du ministre de l'environnement du 24 février 2026. Les données disponibles ne contiennent pas de réponse à cette question. Il est possible que les informations demandées ne soient pas enregistrées dans le système ou que la date spécifiée ne corresponde à aucun événement connu.
+
+[22] Quelles personnes ont été nommées administrateur représentant l'État dans des banques, et qui ont-elles remplacé ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:nommer]->(m:Fonction) WHERE m.name CONTAINS "administrateur représentant l'État" AND m.name CONTAINS "banque" WITH n, m MATCH (n)-[:remplacer]->(p:Personne) RETURN n.name AS nouvelle_personne, p.name AS personne_remplacée, m.name AS fonction, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant les personnes nommées administrateurs représentant l'État dans des banques et celles qu'elles ont remplacées.
+
+[23] Quels services hospitaliers ont été reconnus à vocation universitaire et dans quel hôpital se trouvent-ils ?
+  Status  : ok
+  Cypher  : MATCH (n:Institution)-[:être]->(m) WHERE n.name CONTAINS "services hospitaliers" AND m.name CONTAINS "vocation universitaire" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant les services hospitaliers reconnus à vocation universitaire et leur localisation dans les hôpitaux. Les résultats de la recherche sont vides. Il est possible que ces informations ne soient pas disponibles dans le graphe de connaissances juridiques utilisé.
+
+[24] Quelle est la hiérarchie complète depuis le chef de service d'exploitation des réseaux jusqu'au ministère de la jeunesse et des sports ?
+  Status  : ok
+  Cypher  : MATCH (n:Fonction)-[:être*]->(m:Institution) WHERE n.name CONTAINS "chef de service d'exploitation des réseaux" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant la hiérarchie complète depuis le chef de service d'exploitation des réseaux jusqu'au ministère de la jeunesse et des sports. Les données disponibles ne permettent pas de fournir une réponse précise à cette question. Il est possible que les informations demandées ne soient pas incluses dans le graphe de connaissances juridiques utilisé.
+
+[25] Quels décrets ont été modifiés ou complétés en lien avec les structures sanitaires publiques ?
+  Status  : ok
+  Cypher  : MATCH (n:Décret)-[:modifier|compléter]->(m) WHERE m.name CONTAINS "structures sanitaires publiques" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 1
+  Answer  : Le décret n° 2010-133 a modifié ou complété les critères de classement des structures sanitaires publiques fixés en 2002, selon les informations disponibles en source 3_03_2026. Cette modification concerne spécifiquement les structures sanitaires publiques. Aucune autre information n'a été trouvée sur d'autres décrets modifiés ou complétés en lien avec les structures sanitaires publiques.
+
+[26] Quelles personnes ont à la fois une fonction et un grade dans ce graphe ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:être]->(m:Fonction), (n:Personne)-[:être]->(p:Grade) RETURN n.name AS entity, m.name AS fonction, p.name AS grade, n.source AS source LIMIT 10
+  Count   : 10
+  Answer  : Les personnes qui ont à la fois une fonction et un grade dans ce graphe sont : Naoufel Ben Alaya, Ali Jridi, Soumaya Ben Fredj épouse Ouertani, Karima Ghoul, Hajer Ben Taleb épouse Neji, Naouel ben Mohamed, Sonia Mosly, Sami Ajmi, Besma Hanachi et Ammar El Ghali. Ces informations proviennent de différentes sources, notamment les documents 6_02_2026, 4_02_2025, 27_03_2026, 30_05_2025, 7_03_2025, 10_02_2026, 16_01_2026, 24_03_2026 et 23_01_2026.
+
+[27] Quelle est la chaîne hiérarchique complète depuis la sous-direction du secteur privé de la santé jusqu'à la direction de la santé ?
+  Status  : ok
+  Cypher  : MATCH (n:Fonction)-[:être_composée*]->(m:Fonction) WHERE n.name CONTAINS "sous-direction du secteur privé de la santé" AND m.name CONTAINS "direction de la santé" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant la chaîne hiérarchique complète depuis la sous-direction du secteur privé de la santé jusqu'à la direction de la santé. Les données disponibles ne permettent pas de tracer cette hiérarchie de manière précise. Il est possible que les informations requises soient introuvables dans les sources actuellement consultées.
+
+[28] Quelles institutions ont à la fois des fonctions rattachées et ont pris des décisions officielles ?
+  Status  : ok
+  Cypher  : MATCH (n:Institution)-[:être_composée|charger]->(:Fonction) 
+WITH n 
+MATCH (n)-[:décider]->(:Document) 
+RETURN n.name AS institution, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée sur des institutions ayant à la fois des fonctions rattachées et ayant pris des décisions officielles, selon les données disponibles dans le graphe de connaissances juridiques. Les résultats de la requête sont vides, indiquant qu'aucune institution répondant à ces critères n'a été identifiée. Il est possible que de telles institutions existent, mais elles ne sont pas référencées dans les données actuellement disponibles.
+
+[29] Quels arrêtés ont modifié d'autres arrêtés et quel est l'effet de cette modification ?
+  Status  : ok
+  Cypher  : MATCH (n:Arrêté)-[:modifier]->(m:Arrêté) RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 10
+  Answer  : D'après les données extraites du graphe de connaissances juridiques, plusieurs arrêtés ont modifié d'autres arrêtés, notamment l'arrêté du ministre des technologies qui a modifié l'arrêté du ministre des technologies de la communication du 2 décembre 2009, et l'arrêté du 3 mars 2022 qui a modifié l'arrêté du ministre des finances du 25 mars 2019. L'effet de ces modifications n'est pas précisé dans les résultats fournis, mais les sources correspondantes sont indiquées, par exemple "6_02_2026" et "3_03_2026".
+
+[30] Quelles personnes ont été nommées à des fonctions dans des banques et qui ont-elles remplacé dans ces postes ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:nommer]->(m:Fonction)-[:être]->(p:Personne) WHERE m.name CONTAINS 'banque' RETURN n.name AS entity1, m.name AS entity2, p.name AS entity3, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant les personnes nommées à des fonctions dans des banques et celles qu'elles ont remplacées dans ces postes. Les données disponibles ne contiennent pas d'informations pertinentes sur ce sujet. Il est possible que les données soient incomplètes ou non mises à jour.
+
+[31] Quels immeubles sont situés dans la délégation de Menzel Jemil et dans quel secteur se trouvent-ils exactement ?
+  Status  : ok
+  Cypher  : MATCH (n:Immeuble)-[:situé_dans]->(m:Délégation) WHERE m.name CONTAINS 'Menzel Jemil' RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant les immeubles situés dans la délégation de Menzel Jemil, car la requête n'a retourné aucun résultat. Il est possible que les données nécessaires ne soient pas disponibles dans le graphe de connaissances juridiques ou que la délégation en question ne soit pas référencée. Pour obtenir des informations précises, il est recommandé de consulter des sources officielles ou de contacter directement les autorités locales compétentes.
+
+[32] Quelles sont toutes les décisions prises par l'Instance supérieure indépendante pour les élections et quelles procédures concernent-elles ?
+  Status  : ok
+  Cypher  : MATCH (n:Institution)-[:décider]->(m) WHERE n.name CONTAINS "Instance supérieure indépendante pour les élections" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant les décisions prises par l'Instance supérieure indépendante pour les élections et les procédures qui les concernent. Les données disponibles ne contiennent pas d'informations spécifiques sur ce sujet. Il est possible que les informations recherchées soient disponibles dans d'autres sources ou bases de données.
+
+[33] Quels corps professionnels exercent dans des établissements hospitaliers et quelles personnes leur appartiennent ?
+  Status  : ok
+  Cypher  : MATCH (n:Institution)-[:être_composée]->(m:Fonction) WHERE n.name CONTAINS 'établissement hospitalier' WITH m MATCH (m)-[:être]->(p:Personne) RETURN m.name AS corps_professionnel, p.name AS personne, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant les corps professionnels qui exercent dans des établissements hospitaliers et les personnes qui leur appartiennent. Les données disponibles ne permettent pas de fournir une réponse précise à cette question. Il est possible que les informations recherchées soient absentes du graphe de connaissances juridiques utilisé.
+
+[34] Quels décrets ont à la fois fixé un statut ET ont été modifiés par un autre décret ?
+  Status  : ok
+  Cypher  : MATCH (n:Décret)-[:fixer]->(m:Statut) 
+WITH n 
+MATCH (n)-[:modifiée]->(p:Décret) 
+RETURN n.name AS entity1, m.name AS entity2, p.name AS entity3, n.source AS source 
+LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant les décrets qui ont à la fois fixé un statut et ont été modifiés par un autre décret. Les résultats de la requête sont vides.
+
+[35] Quelle est la chaîne complète de la session de formation depuis l'objectif visé jusqu'à l'institution organisatrice ?
+  Status  : ok
+  Cypher  : MATCH (n:Institution)-[:organiser]->(m:Session)-[:fixer]->(p:Objectif) RETURN n.name AS institution, m.name AS session, p.name AS objectif, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant la chaîne complète de la session de formation depuis l'objectif visé jusqu'à l'institution organisatrice. Les données extraites du graphe de connaissances juridiques ne contiennent pas d'informations pertinentes à cette question. Il est possible que les données soient incomplètes ou non mises à jour.
+
+[36] Pour chaque arrêté conjoint du 4 mars 2026, quels services ont été reconnus à vocation universitaire et dans quel hôpital ?
+  Status  : ok
+  Cypher  : MATCH (n:Arrêté)-[:porter]->(m) WHERE n.source="4_03_2026" AND n.name CONTAINS "conjoint" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant les services reconnus à vocation universitaire et les hôpitaux associés pour chaque arrêté conjoint du 4 mars 2026. Les résultats de la requête n'ont pas permis d'identifier les entités demandées. Il est possible que les données nécessaires ne soient pas présentes dans le graphe de connaissances juridiques.
+
+[37] Quelle est la relation entre le décret n° 2014-1039 et le décret gouvernemental n° 2018-416 et quel est leur objet commun ?
+  Status  : ok
+  Cypher  : MATCH (n:Décret)-[:modifier|porter|compléter|être]->(m:Décret) WHERE n.name CONTAINS "2014-1039" AND m.name CONTAINS "2018-416" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 1
+  Answer  : Le décret n° 2014-1039 et le décret gouvernemental n° 2018-416 sont liés par une relation de modification ou de complément, comme indiqué dans la source "3_03_2026". L'objet commun de ces deux décrets n'est pas explicitement spécifié dans les résultats, mais il est évident qu'ils partagent une relation juridique. Aucune information supplémentaire n'a été trouvée pour préciser leur objet commun.
+
+[38] Quelles sont toutes les personnes dont les fonctions ont été mises fin par un arrêté du ministre de l'éducation du 6 mars 2026 ?
+  Status  : ok
+  Cypher  : MATCH (n:Personne)-[:être]->(m:Fonction)-[:mettre fin]->(p:Arrêté) 
+WHERE p.source="06_03_2026" AND p.name CONTAINS "ministre de l'éducation" 
+RETURN n.name AS entity1, m.name AS entity2, p.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant les personnes dont les fonctions ont été mises fin par un arrêté du ministre de l'éducation du 6 mars 2026. Les données disponibles ne contiennent pas d'informations sur cet événement spécifique. Il est possible que les données soient incomplètes ou non mises à jour.
+
+[39] Quelle est la chaîne complète depuis la convention de concession des chemins de fer jusqu'aux sociétés qui exploitent les voies ferrées ?
+  Status  : ok
+  Cypher  : MATCH (n:Loi)-[:porter]->(:Document)-[:compléter]->(:Règlement)-[:fixer]->(:Texte)-[:organiser]->(m:Organisation) WHERE n.name CONTAINS "convention de concession des chemins de fer" RETURN n.name AS entity1, m.name AS entity2, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant la chaîne complète depuis la convention de concession des chemins de fer jusqu'aux sociétés qui exploitent les voies ferrées, car la requête effectuée sur le graphe de connaissances juridiques n'a retourné aucun résultat. Il est possible que les données nécessaires ne soient pas présentes dans le graphe ou que la requête n'ait pas été suffisamment précise. Pour obtenir des informations fiables, il est recommandé de consulter des sources juridiques officielles ou de contacter un expert en droit tunisien.
+
+[40] Quelles fonctions appartiennent à la direction générale d'inspection et d'évaluation et quelles personnes les occupent ?
+  Status  : ok
+  Cypher  : MATCH (n:Institution)-[:être_composée]->(m:Fonction) WHERE n.name CONTAINS "direction générale d'inspection et d'évaluation" WITH m MATCH (m)-[:être]->(p:Personne) RETURN m.name AS fonction, p.name AS personne, n.source AS source LIMIT 10
+  Count   : 0
+  Answer  : Aucune information n'a été trouvée concernant les fonctions appartenant à la direction générale d'inspection et d'évaluation ainsi que les personnes qui les occupent.
+

@@ -1,24 +1,18 @@
-
-
 import os
-from groq import Groq
+from openai import OpenAI
 from dotenv import load_dotenv
 
 load_dotenv()
 
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+client = OpenAI(
+    api_key=os.getenv("OPENROUTER_API_KEY"),
+    base_url="https://openrouter.ai/api/v1"
+)
 
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "meta-llama/llama-3.3-70b-instruct"
 
 
 def generate_answer(question, chunks):
-    """
-    Prend une question et les chunks retournés par le retriever
-    et génère une réponse finale en français
-
-    - question : la question de l'utilisateur
-    - chunks   : liste de dicts {text, source, score}
-    """
 
     # Etape 1 : construire le contexte depuis les chunks
     if not chunks:
@@ -43,7 +37,7 @@ Question: {question}
 
 Réponds en te basant uniquement sur le contexte ci-dessus."""
 
-    # Etape 3 : appel Groq
+    # Etape 3 : appel OpenRouter
     print(f"[generator] Génération de la réponse...")
     response = client.chat.completions.create(
         model=MODEL,
@@ -56,23 +50,5 @@ Réponds en te basant uniquement sur le contexte ci-dessus."""
     )
 
     answer = response.choices[0].message.content
-    print(f"[generator] Réponse générée ")
+    print(f"[generator] Réponse générée")
     return answer
-
-
-# Test
-if __name__ == "__main__":
-    from retriever import retrieve
-
-    question = "Qui a été nommé membre représentant le ministère des affaires culturelles au conseil d'administration de l'établissement de la Télévision tunisienne ?"
-
-    print(f"Question: {question}\n")
-
-    # Etape 1: retriever
-    chunks = retrieve(question)
-
-    # Etape 2: generator
-    answer = generate_answer(question, chunks)
-
-    print(f"\n=== REPONSE FINALE ===")
-    print(answer)

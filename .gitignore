@@ -9,3 +9,11 @@ node_modules/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+
+
+# Qdrant local storage
+ragclassi/qdrant_storage/
+
+# Downloaded embedding models
+ragclassi/models/

@@ -1,21 +1,17 @@
-
-
 import pdfplumber
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-def load_pdf(file_path):
-    """
-    Lit un PDF et retourne le texte brut complet
-    """
-  
+def load_pdf(file_path, skip_pages=2):
+    
     text = ""
     with pdfplumber.open(file_path) as pdf:
-        for page in pdf.pages:
-            # Texte normal
+        for i, page in enumerate(pdf.pages):
+            if i < skip_pages:
+                continue  
+
             page_text = page.extract_text() or ""
             text += page_text + "\n"
 
-            # Tableaux → convertis en texte structuré
             tables = page.extract_tables()
             for table in tables:
                 for row in table:
@@ -25,13 +21,7 @@ def load_pdf(file_path):
     return text
 
 
-def split_into_chunks(text, source_name, chunk_size=700, overlap=100):
-    """
-    Découpe le texte en chunks avec overlap
-    - chunk_size: taille de chaque chunk en caractères
-    - overlap: combien de caractères partagés entre chunks consécutifs
-    - source_name: nom du fichier PDF d'origine
-    """
+def split_into_chunks(text, source_name, chunk_size=1000, overlap=200):
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=overlap,
@@ -40,7 +30,6 @@ def split_into_chunks(text, source_name, chunk_size=700, overlap=100):
 
     chunks = splitter.split_text(text)
 
-    # Chaque chunk garde la référence à son PDF source
     result = []
     for i, chunk in enumerate(chunks):
         result.append({
@@ -52,15 +41,12 @@ def split_into_chunks(text, source_name, chunk_size=700, overlap=100):
     return result
 
 
-def load_and_chunk_pdf(file_path):
-    """
-    Fonction principale : lit le PDF et retourne les chunks
-    """
+def load_and_chunk_pdf(file_path, skip_pages=2):
     import os
-    source_name = os.path.basename(file_path)  # ex: JORT_3_03_2026.pdf
+    source_name = os.path.basename(file_path)
 
-    print(f"[loader] Lecture de {source_name}...")
-    text = load_pdf(file_path)
+    print(f"[loader] Lecture de {source_name} (skip {skip_pages} pages)...")
+    text = load_pdf(file_path, skip_pages=skip_pages)
     print(f"[loader] {len(text)} caractères extraits")
 
     chunks = split_into_chunks(text, source_name)
@@ -69,12 +55,12 @@ def load_and_chunk_pdf(file_path):
     return chunks
 
 
-# Test rapide
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1:
-        chunks = load_and_chunk_pdf(sys.argv[1])
+        skip = int(sys.argv[2]) if len(sys.argv) > 2 else 2
+        chunks = load_and_chunk_pdf(sys.argv[1], skip_pages=skip)
         print(f"\nPremier chunk:")
         print(chunks[0]["text"][:300])
     else:
-        print("Usage: python document_loader.py documents/JORT_3_03_2026.pdf")
+        print("Usage: python document_loader.py documents/JORT_3_03_2026.pdf [skip_pages]")

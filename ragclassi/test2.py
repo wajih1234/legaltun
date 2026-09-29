@@ -15,14 +15,16 @@ from datetime import datetime
 import pdfplumber, uuid, time
 
 # ── À modifier ────────────────────────────────────────────────────────────────
-COLLECTION_NAME = "jort_docs1028"
+COLLECTION_NAME = "jort_docsmpnet"
 PDF_PATH        = "docs/15mai2026.pdf"
 PDF_SOURCE      = "15mai2026.pdf"
 
 CONFIGS = [
-    {"name": "Config 4", "chunk_size": 1000, "overlap": 200, "threshold": 0.3, "top_k": 3,  "desc": "Grands chunks, overlap 20%, threshold strict"},
-    {"name": "Config 5", "chunk_size": 700,  "overlap": 100, "threshold": 0.5, "top_k": 5,  "desc": "Chunks moyens, overlap amélioré"},
-    {"name": "Config 6", "chunk_size": 1000,  "overlap": 200,  "threshold": 0.5, "top_k": 5,  "desc": "Petits chunks, ablation threshold"},
+    {"name": "Config 5", "chunk_size": 1000, "overlap": 200, "threshold": 0.3, "top_k": 3,  "desc": "Grands chunks, overlap 20%, threshold strict"},
+    {"name": "Config 6", "chunk_size": 700,  "overlap": 100, "threshold": 0.3, "top_k": 3,  "desc": "Chunks moyens, overlap amélioré"},
+    {"name": "Config 7", "chunk_size": 1000,  "overlap": 100,  "threshold": 0.3, "top_k": 3,  "desc": "Petits chunks, ablation threshold"},
+    {"name": "Config 8", "chunk_size": 800,  "overlap": 100,  "threshold": 0.3, "top_k": 3,  "desc": "Petits chunks, ablation threshold"},
+
 ]
 
 # ── Ground truth : réponse attendue pour chaque question ─────────────────────
@@ -319,7 +321,7 @@ def fmt_chunk(text, max_len=220):
 
 # ── Init ──────────────────────────────────────────────────────────────────────
 print("Chargement du modèle d'embedding...")
-model  = SentenceTransformer("OrdalieTech/Solon-embeddings-large-0.1")
+model  = SentenceTransformer("sentence-transformers/paraphrase-multilingual-mpnet-base-v2")
 client = QdrantClient(host="localhost", port=6333)
 
 QUESTIONS_SIMPLES = [q for q in list(GROUND_TRUTH.keys())[:36]]
@@ -419,7 +421,7 @@ if COLLECTION_NAME not in collections:
     print(f"Création de la collection '{COLLECTION_NAME}'...")
     client.create_collection(
         collection_name=COLLECTION_NAME,
-        vectors_config=VectorParams(size=1024, distance=Distance.COSINE)
+        vectors_config=VectorParams(size=768, distance=Distance.COSINE)
     )
 
 # ── Boucle principale ─────────────────────────────────────────────────────────
@@ -542,7 +544,7 @@ with open("resultats_eval.txt", "w", encoding="utf-8") as f:
 print("\n" + "="*60)
 print("  COMPARATIF FINAL")
 print("="*60)
-print(f"  {'Config':<12} {'Hit Rate':>10} {'MRR':>8} {'P@1':>8} {'P@K':>8}")
+print(f"  {'Config':<12} {'Hit Rate':>10} {'MRR':>8} {'P@1':>8} {'P@3':>8}")
 for s in global_stats:
     print(f"  {s['cfg']['name']:<12} {s['hit_rate']:>9.1f}% {s['mrr']:>8.4f} "
           f"{s['mean_p1']:>8.4f} {s['mean_pk']:>8.4f}")

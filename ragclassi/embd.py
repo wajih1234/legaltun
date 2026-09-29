@@ -5,29 +5,25 @@ from document_loader import load_and_chunk_pdf
 import os
 
 # Dossier local où Qdrant va stocker ses données (sans Docker)
-client = QdrantClient(host="localhost", port=6333)
+QDRANT_HOST = os.environ.get("QDRANT_HOST", "localhost")
 
 # Nom de la collection dans Qdrant (comme une table dans une DB)
 COLLECTION_NAME = "jort_docs"
 
 # Modele d'embedding multilingue (supporte le français)
-EMBEDDING_MODEL = "paraphrase-multilingual-MiniLM-L12-v2"
+EMBEDDING_MODEL = "OrdalieTech/Solon-embeddings-large-0.1"
 
 # Taille du vecteur produit par ce modele
-VECTOR_SIZE = 384
+VECTOR_SIZE = 1024
 
 
 def get_client():
-    """
-    Retourne un client Qdrant en mode local (sans Docker)
-    """
-    return QdrantClient(host="localhost", port=6333,check_compatibility=False )
+    
+    return QdrantClient(host=QDRANT_HOST, port=6333, check_compatibility=False)
 
 
 def create_collection_if_not_exists(client):
-    """
-    Crée la collection dans Qdrant si elle n'existe pas encore
-    """
+    
     existing = [c.name for c in client.get_collections().collections]
 
     if COLLECTION_NAME not in existing:
@@ -41,15 +37,27 @@ def create_collection_if_not_exists(client):
         print(f"[embedder] Collection '{COLLECTION_NAME}' créée")
     else:
         print(f"[embedder] Collection '{COLLECTION_NAME}' existe déjà")
+def is_pdf_already_indexed(client, pdf_path):
+  
+    existing = [c.name for c in client.get_collections().collections]
+    if COLLECTION_NAME not in existing:
+        return False
+    
+    source_name = os.path.basename(pdf_path)
+    results = client.scroll(
+        collection_name=COLLECTION_NAME,
+        scroll_filter={
+            "must": [
+                {"key": "source", "match": {"value": source_name}}
+            ]
+        },
+        limit=1
+    )
+    return len(results[0]) > 0
 
 
 def embed_and_store(pdf_path):
-    """
-    Fonction principale :
-    1. Charge le PDF et le découpe en chunks
-    2. Convertit chaque chunk en vecteur
-    3. Stocke dans Qdrant
-    """
+   
 
     # Etape 1 : charger les chunks
     chunks = load_and_chunk_pdf(pdf_path)
@@ -66,8 +74,12 @@ def embed_and_store(pdf_path):
 
     # Etape 4 : connexion Qdrant et création collection
     client = get_client()
+    
     create_collection_if_not_exists(client)
-
+    
+    if is_pdf_already_indexed(client, pdf_path):
+        print(f"[embedder] {os.path.basename(pdf_path)} déjà indexé, skip.")
+        return
     # Etape 5 : stocker les points dans Qdrant
     # Chaque point = vecteur + payload (texte + métadonnées)
     points = []
