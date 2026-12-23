@@ -19,26 +19,39 @@ Built as my engineering final project (PFE) at **ENSTAB**, carried out in the R&
 
 ---
 
-## 🏗️ Architecture
+### System (Docker Compose)
 
+```mermaid
+flowchart LR
+    U[User] --> F["Frontend: React + Nginx"]
+    F --> B["Backend: Flask, port 5002<br/>rate limiting + input validation"]
+    B -->|"embed question"| S["Solon embeddings<br/>1024 dimensions"]
+    S --> Q[("Qdrant<br/>cosine similarity")]
+    Q -->|"top 5 chunks, threshold 0.3"| B
+    B -->|"question + chunks"| L["Groq: LLaMA 3.3 70B<br/>temperature 0.1"]
+    L --> B
+    B --> F
 ```
-                ┌──────────────┐
-                │  React / Nginx│
-                └──────┬───────┘
-                       │ HTTP
-                ┌──────▼───────┐
-                │ Flask backend │  (port 5002)
-                └───┬───────┬──┘
-                    │       │
-        ┌───────────▼──┐  ┌─▼────────────────┐
-        │ Classical RAG │  │     GraphRAG      │
-        │ Qdrant + Solon│  │ Neo4j AuraDB +    │
-        │  embeddings   │  │ text-to-Cypher    │
-        └──────┬────────┘  └────────┬──────────┘
-               │                    │
-               └────────┬───────────┘
-                        ▼
-              Groq — LLaMA 3.3 70B
+
+### Two pipelines compared
+
+```mermaid
+flowchart TD
+    P[JORT PDFs] --> C["PDFPlumber + manual cleaning"]
+    C --> K["Chunking: 1000 characters, 200 overlap"]
+    K --> E["Solon embeddings"]
+    E --> Q[("Qdrant")]
+    C --> T["Triplet extraction: Kimi K2"]
+    T --> N[("Neo4j AuraDB<br/>knowledge graph")]
+
+    subgraph CR [Classical RAG]
+        Q1[Question] --> Q2[Vector search] --> Q3[LLaMA 3.3 70B]
+    end
+    subgraph GR [GraphRAG]
+        G1[Question] --> G2["Text-to-Cypher, few-shot"] --> G3[Cypher query] --> G4[LLaMA 3.3 70B]
+    end
+    Q -.-> Q2
+    N -.-> G3
 ```
 
 ### Classical RAG pipeline
